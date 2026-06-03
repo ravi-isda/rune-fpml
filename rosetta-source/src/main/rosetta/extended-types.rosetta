@@ -1,0 +1,14 @@
+namespace fpml.consolidated.mybank.extended
+version "${project.version}"
+
+type ExtendedType:
+    extendedValue string (0..1)
+
+type ExtendedTradeHeader:
+    extendedType ExtendedType (0..1)
+
+type ExtendedTrade:
+    tradeHeader ExtendedTradeHeader (0..1)
+
+type ExtendedDocument:
+    trade ExtendedTrade (0..*)
